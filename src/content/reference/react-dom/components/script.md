@@ -46,7 +46,7 @@ script: "<script>"
 * `integrity`：一个字符串。脚本的加密哈希，用于[验证其真实性](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity)。
 * `noModule`：一个布尔值。禁用支持 ES 模块的浏览器中的脚本——为不支持的浏览器提供回退脚本。
 * `nonce`：一个字符串。在使用严格的内容安全策略时，允许该资源的加密 [nonce](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/nonce)。
-* `referrer`：一个字符串。说明在获取脚本及该脚本随后获取的任何资源时要发送[哪个 Referer 请求头](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script#referrerpolicy)。
+* `referrerPolicy`：一个字符串。指定在获取脚本及其导入的模块时所用的[来源引用策略](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script#referrerpolicy)。
 * `type`：一个字符串。说明脚本是[经典脚本、ES 模块还是导入映射](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type)。
 
 会禁用 React 对脚本的 [特殊处理](#special-rendering-behavior)的 props：
@@ -109,6 +109,8 @@ export default function Page() {
 
 <Note>
 当你想使用脚本时，调用 [preinit](/reference/react-dom/preinit) 函数会很有帮助。调用此函数可能让浏览器比你仅仅渲染一个 `<script>` 组件时更早开始获取脚本，例如通过发送一个 [HTTP Early Hints 响应](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/103)。
+
+如果需要为脚本设置 `referrerPolicy`，请直接渲染该脚本的 `<script>`，跳过 `preinit`。提前对同一 URL 调用 `preinit` 可能会在 `<script>` 上的策略生效前就开始获取脚本。
 </Note>
 
 ### 渲染内联脚本 {/*rendering-an-inline-script*/}

@@ -1,0 +1,7 @@
+.git
+.next
+node_modules
+eslint-local-rules/node_modules
+.env*
+.husky/_
+public/fonts/Optimistic_*.woff2
